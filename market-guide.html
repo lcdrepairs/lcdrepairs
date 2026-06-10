@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+  <meta name="msvalidate.01" content="2C29BC2A78816B64727ECC544886D475" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10寸+ LCD屏海外市场开发方案 — LCDREPAIRS</title>
+<style>
+:root { --bg:#f8fafc; --card:#fff; --text:#1e293b; --muted:#64748b; --blue:#2563eb; --green:#059669; --amber:#d97706; --red:#dc2626; --purple:#7c3aed; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+.container { max-width:1100px; margin:0 auto; padding:40px 20px; }
+h1 { font-size:2rem; margin-bottom:4px; }
+h1 span { color:var(--blue); }
+.subtitle { color:var(--muted); font-size:0.95rem; margin-bottom:32px; }
+h2 { font-size:1.3rem; margin:36px 0 16px; padding-bottom:8px; border-bottom:2px solid #e2e8f0; display:flex; align-items:center; gap:10px; }
+h3 { font-size:1.1rem; margin:20px 0 10px; color:var(--blue); }
+.country-card { background:var(--card); border-radius:12px; padding:24px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,0.06); border-left:4px solid var(--blue); }
+.country-card.us { border-left-color: #2563eb; }
+.country-card.mx { border-left-color: #059669; }
+.country-card.co { border-left-color: #d97706; }
+.country-card.br { border-left-color: #16a34a; }
+.country-card.pe { border-left-color: #dc2626; }
+.country-card.pl { border-left-color: #dc2626; }
+.country-card.ro { border-left-color: #2563eb; }
+.country-card.sa { border-left-color: #059669; }
+.cc-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; }
+.cc-flag { font-size:1.5rem; }
+.cc-platforms { display:flex; gap:6px; flex-wrap:wrap; }
+.cc-platforms span { font-size:0.75rem; padding:3px 10px; border-radius:20px; background:#eff6ff; color:var(--blue); font-weight:600; }
+.cc-platforms span.orange { background:#fff7ed; color:var(--amber); }
+.cc-platforms span.green { background:#ecfdf5; color:var(--green); }
+.cc-platforms span.red { background:#fef2f2; color:var(--red); }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:0.9rem; }
+th { background:#f1f5f9; padding:8px 12px; text-align:left; font-weight:600; color:var(--muted); font-size:0.8rem; text-transform:uppercase; }
+td { padding:8px 12px; border-bottom:1px solid #f1f5f9; }
+.price { font-weight:700; color:var(--green); }
+.note { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 16px; font-size:0.9rem; margin:12px 0; }
+.tip { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:12px 16px; font-size:0.9rem; margin:12px 0; }
+.grid2 { display:grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+.stat { text-align:center; padding:20px; background:var(--card); border-radius:12px; }
+.stat .num { font-size:2rem; font-weight:800; color:var(--blue); }
+.stat .label { color:var(--muted); font-size:0.85rem; }
+.badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:700; }
+.badge.easy { background:#dcfce7; color:#166534; }
+.badge.medium { background:#fef3c7; color:#92400e; }
+.badge.hard { background:#fee2e2; color:#991b1b; }
+.action-steps { counter-reset:step; list-style:none; padding:0; }
+.action-steps li { counter-increment:step; padding:8px 0 8px 32px; position:relative; font-size:0.9rem; }
+.action-steps li::before { content:counter(step); position:absolute; left:0; top:8px; width:22px; height:22px; background:var(--blue); color:#fff; border-radius:50%; text-align:center; line-height:22px; font-size:0.8rem; font-weight:700; }
+.footer { text-align:center; color:var(--muted); font-size:0.85rem; margin-top:48px; padding-top:24px; border-top:1px solid #e2e8f0; }
+</style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LXPQP0B52"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-2LXPQP0B52');
+  </script>
+</head>
+<body>
+<div class="container">
+
+<h1><span>10寸+</span> LCD屏 — 海外市场开发方案</h1>
+<p class="subtitle">目标市场：美国 · 墨西哥 · 哥伦比亚 · 巴西 · 秘鲁 · 波兰 · 罗马尼亚 · 沙特 &nbsp;|&nbsp; 2026年6月</p>
+
+<!-- OVERVIEW -->
+<div class="grid2">
+  <div class="stat"><div class="num">15,373+</div><div class="label">美国手机/电脑维修店</div></div>
+  <div class="stat"><div class="num">$4B+</div><div class="label">美国手机维修市场规模</div></div>
+  <div class="stat"><div class="num">650M+</div><div class="label">拉美MercadoLibre用户</div></div>
+  <div class="stat"><div class="num">22M+</div><div class="label">Allegro 波兰月活</div></div>
+</div>
+
+<!-- ==================== USA ==================== -->
+<h2>🇺🇸 美国 — 利润之王</h2>
+
+<div class="country-card us">
+<div class="cc-header">
+<div><div class="cc-flag">🇺🇸</div><h3 style="margin:4px 0;">美国 — 独立维修店 + eBay 双线</h3></div>
+<div class="cc-platforms">
+  <span>eBay</span><span>Amazon FBA</span><span>独立站</span><span class="green">Google My Business</span>
+</div>
+</div>
+
+<h4>市场规模</h4>
+<table>
+<tr><th>指标</th><th>数据</th></tr>
+<tr><td>手机维修店数量</td><td>15,373+ 家（2025年POI数据）</td></tr>
+<tr><td>行业年收入</td><td>$40亿+</td></tr>
+<tr><td>独立维修店占比</td><td>~75%（夫妻店/小店，不走大品牌采购）</td></tr>
+<tr><td>平均年收入/店</td><td>$5万-$8万</td></tr>
+</table>
+
+<h4>🔥 主力热销型号</h4>
+<table>
+<tr><th>尺寸</th><th>常见面板型号</th><th>拿货价(深圳)</th><th>eBay 售出价</th><th>毛利</th></tr>
+<tr><td>15.6" HD</td><td>NT156WHM、B156XTN、LP156WHU</td><td class="price">$16-20</td><td class="price">$35-49</td><td class="price">$15-25</td></tr>
+<tr><td>15.6" FHD</td><td>NV156FHM、B156HAN</td><td class="price">$22-28</td><td class="price">$45-69</td><td class="price">$20-35</td></tr>
+<tr><td>14.0" HD</td><td>NT140WHM、B140XTN</td><td class="price">$14-18</td><td class="price">$30-42</td><td class="price">$12-20</td></tr>
+<tr><td>iPad 9.7"</td><td>iPad 5/6原装拆机</td><td class="price">$22-30</td><td class="price">$49-79</td><td class="price">$20-40</td></tr>
+<tr><td>iPad 10.2"</td><td>iPad 7/8/9</td><td class="price">$28-38</td><td class="price">$59-89</td><td class="price">$25-45</td></tr>
+</table>
+
+<h4>🎯 买家获取方式</h4>
+<table>
+<tr><th>渠道</th><th>方法</th><th>难度</th></tr>
+<tr><td><strong>eBay 美国站</strong></td><td>用 SpeedPAK 直发，每张屏单独刊登，标题含面板型号<br>eBay 对深圳卖家有专门跨境通道，申请后费率更优</td><td><span class="badge easy">易</span></td></tr>
+<tr><td><strong>Amazon FBA</strong></td><td>发 50-100 片到 Amazon 仓库（建议15.6" FHD 优先）<br>FBA 配送费约 $4-6/票，但可获 Prime 标识和 20-25% 流量加权</td><td><span class="badge medium">中</span></td></tr>
+<tr><td><strong>Google Maps 直找维修店</strong></td><td>搜 "phone repair shop near [城市名]" → 找到邮箱 → 发开发信<br>美国 75% 是夫妻店，老板自己管采购，回复率高</td><td><span class="badge easy">易</span></td></tr>
+<tr><td><strong>独立站 SEO</strong></td><td>你已有 lcdrepairs.com — 优化 "replacement laptop screen" 等关键词</td><td><span class="badge medium">中</span></td></tr>
+</table>
+
+<div class="tip">
+  <strong>💰 利润测算</strong>：eBay 费约13%+运费$6-8/片。以 15.6" FHD 为例：拿货 $25 + 运费 $7 + 平台费 $7 = 成本 $39，售价 $55，净利 <span class="price">$16/片</span>。月销 100 片 = <span class="price">$1,600</span> 纯利。
+</div>
+
+</div>
+
+<!-- ==================== MEXICO ==================== -->
+<h2>🇲🇽 墨西哥 — 拉美门户</h2>
+
+<div class="country-card mx">
+<div class="cc-header">
+<div><div class="cc-flag">🇲🇽</div><h3 style="margin:4px 0;">墨西哥 — MercadoLibre + 维修批发</h3></div>
+<div class="cc-platforms">
+  <span class="green">MercadoLibre</span><span class="orange">Amazon MX</span><span>维修店直供</span>
+</div>
+</div>
+
+<h4>市场规模</h4>
+<ul>
+  <li>拉美第二大经济体，1.3亿人口</li>
+  <li>电子维修市场高度分散，大量独立维修店</li>
+  <li>MercadoLibre 墨西哥站支持 Fulfillment（平台仓配），免仓储费</li>
+</ul>
+
+<h4>🔥 主力热销型号</h4>
+<table>
+<tr><th>尺寸</th><th>典型用途</th><th>拿货价</th><th>MercadoLibre 售价(MXN)</th><th>折合 USD</th></tr>
+<tr><td>15.6" HD</td><td>HP/Dell 笔记本</td><td class="price">$16-20</td><td>MXN 800-1000</td><td class="price">$38-48</td></tr>
+<tr><td>14.0" HD</td><td>联想商务本</td><td class="price">$14-18</td><td>MXN 650-850</td><td class="price">$31-40</td></tr>
+<tr><td>iPad 9.7"</td><td>学校/家用平板</td><td class="price">$22-30</td><td>MXN 1200-1500</td><td class="price">$57-71</td></tr>
+</table>
+
+<div class="tip">
+  <strong>💰 利润测算</strong>：MercadoLibre 佣金 12-16% + Fulfillment 免仓储费。以 15.6" HD 为例：拿货 $18 + 头程 $3 + 佣金 $6 = 成本 $27，售价 $42，净利 <span class="price">$15/片</span>。利润不输美国，关键是<strong>竞争对手少</strong>。
+</div>
+
+<h4>🎯 买家获取</h4>
+<ol class="action-steps">
+  <li>注册 MercadoLibre Global Selling 企业账号（需营业执照）</li>
+  <li>西班牙语翻译产品页面（用 Deepl 或找西语翻译）</li>
+  <li>Fulfillment 模式发货到墨西哥仓库，平台包揽配送</li>
+  <li>同时用 Facebook Marketplace / WhatsApp 联系 Mexico City / Guadalajara 维修店</li>
+</ol>
+</div>
+
+<!-- ==================== COLOMBIA ==================== -->
+<h2>🇨🇴 哥伦比亚 — 高增长洼地</h2>
+
+<div class="country-card co">
+<div class="cc-header">
+<div><div class="cc-flag">🇨🇴</div><h3 style="margin:4px 0;">哥伦比亚 — 直发 + 批发</h3></div>
+<div class="cc-platforms">
+  <span class="orange">MercadoLibre</span><span class="green">WhatsApp批发</span>
+</div>
+</div>
+
+<h4>市场特点</h4>
+<ul>
+  <li>5,200万人口，电子维修店集中在 Bogotá、Medellín</li>
+  <li>本地批发商少，极度依赖进口</li>
+  <li>MercadoLibre 哥伦比亚站目前只支持直发（无 Fulfillment），意味着竞品更少</li>
+</ul>
+
+<h4>🔥 主力热销</h4>
+<ul>
+  <li>15.6" HD 笔记本屏 — 最走量</li>
+  <li>14.0" 联想/HP 通用屏</li>
+  <li>iPad 9.7" / 10.2" 平板屏</li>
+</ul>
+
+<div class="note">
+  <strong>⚠️ 物流提醒</strong>：哥伦比亚清关稍复杂，建议走 DHL 或专线，平均时效 7-12 天。小批量试水（10-20片）从深圳直发即可。
+</div>
+
+<h4>🎯 买家获取</h4>
+<ol class="action-steps">
+  <li>MercadoLibre 哥伦比亚站注册，直发模式</li>
+  <li>Facebook 搜索 "reparación de pantallas Colombia" 群组</li>
+  <li>WhatsApp 直接加 Bogotá 电子市场的维修店主</li>
+  <li>用 Google Translate 做西语沟通</li>
+</ol>
+</div>
+
+<!-- ==================== BRAZIL ==================== -->
+<h2>🇧🇷 巴西 — 门槛高但回报大</h2>
+
+<div class="country-card br">
+<div class="cc-header">
+<div><div class="cc-flag">🇧🇷</div><h3 style="margin:4px 0;">巴西 — MercadoLivre</h3></div>
+<div class="cc-platforms">
+  <span style="background:#dcfce7;color:#16a34a;">MercadoLivre</span><span style="background:#ecfdf5;color:#059669;">Shopee BR</span>
+</div>
+</div>
+
+<h4>市场特点</h4>
+<table>
+<tr><th>指标</th><th>数据</th></tr>
+<tr><td>人口</td><td>2.15亿，拉美最大</td></tr>
+<tr><td>关税</td><td>进口税率高（60%+），但可通过邮政小包降低</td></tr>
+<tr><td>物流</td><td>只支持直发，无 Fulfillment。头程 10-15天</td></tr>
+<tr><td>平台</td><td>MercadoLivre 巴西站 + Shopee 巴西站</td></tr>
+</table>
+
+<h4>🔥 主力热销</h4>
+<ul>
+  <li>15.6" HD/FHD — 巴西笔记本维修量大</li>
+  <li>iPad 屏 — 圣保罗翻新市场活跃</li>
+  <li>32" TV 面板 — 巴西人喜欢大屏电视</li>
+</ul>
+
+<div class="note">
+  <strong>⚠️ 入门门槛</strong>：巴西在所有市场中入门最难 — 需 CPF/CNPJ 税号、高关税、葡萄牙语。建议墨西哥/哥伦比亚跑通后再进入。初期通过邮政小包（≤$50 免税额）试水。
+</div>
+</div>
+
+<!-- ==================== PERU ==================== -->
+<h2>🇵🇪 秘鲁 — 隐藏冠军</h2>
+
+<div class="country-card pe">
+<div class="cc-header">
+<div><div class="cc-flag">🇵🇪</div><h3 style="margin:4px 0;">秘鲁 — 最大 LCD 屏进口国</h3></div>
+<div class="cc-platforms">
+  <span style="background:#fef2f2;color:var(--red);">MercadoLibre</span><span class="green">Lima 批发</span>
+</div>
+</div>
+
+<h4>为什么秘鲁值得做</h4>
+<ul>
+  <li>贸易数据显示：<strong>秘鲁是全球 replacement LCD screen 第一大进口国</strong>（3,594 批次，远超其他国家）</li>
+  <li>Lima 有一个大型电子维修批发市场，类似华强北</li>
+  <li>竞争较少 — 华强北老板不熟悉西班牙语，你的机会</li>
+</ul>
+
+<h4>🔥 主力热销</h4>
+<ul>
+  <li>笔记本屏 15.6" 全系列 — 最大量</li>
+  <li>14.0" 通用屏</li>
+  <li>iPad 9.7"/10.2"</li>
+</ul>
+
+<div class="tip">
+  <strong>💰 关键优势</strong>：秘鲁客户对华强北直接接触少，价格不透明。同款 15.6" HD 屏在 Lima 零售 $45-55，你拿货 $18，利润空间巨大。
+</div>
+
+<h4>🎯 买家获取</h4>
+<ol class="action-steps">
+  <li>MercadoLibre 秘鲁站（直发模式）</li>
+  <li>Facebook 群组："repuestos laptop Peru" / "pantallas laptop Lima"</li>
+  <li>WhatsApp 联系 Lima 电子批发市场商家</li>
+</ol>
+</div>
+
+<!-- ==================== POLAND ==================== -->
+<h2>🇵🇱 波兰 — 东欧桥头堡</h2>
+
+<div class="country-card pl">
+<div class="cc-header">
+<div><div class="cc-flag">🇵🇱</div><h3 style="margin:4px 0;">波兰 — Allegro + 中欧班列</h3></div>
+<div class="cc-platforms">
+  <span style="background:#fef2f2;color:#dc2626;">Allegro</span><span style="background:#eff6ff;color:var(--blue);">Amazon PL</span>
+</div>
+</div>
+
+<h4>市场特点</h4>
+<table>
+<tr><th>指标</th><th>数据</th></tr>
+<tr><td>Allegro 月活用户</td><td>2200万+</td></tr>
+<tr><td>Allegro 年 GMV</td><td>€130亿</td></tr>
+<tr><td>覆盖范围</td><td>波兰 + 捷克 + 斯洛伐克 + 匈牙利</td></tr>
+<tr><td>物流优势</td><td>中欧班列 12-14天到波兰，比海运快一倍</td></tr>
+</table>
+
+<h4>🔥 主力热销</h4>
+<ul>
+  <li>笔记本屏 15.6" FHD — 欧盟标准，品质溢价</li>
+  <li>14.0" FHD — 联想起家市场，维修量大</li>
+  <li>iPad 屏 — 东欧 iPad 用户增长快</li>
+</ul>
+
+<div class="note">
+  <strong>⚠️ 要求</strong>：欧盟市场需 CE + RoHS 认证。大部分深圳工厂已默认带 CE，确认后即可。建议标注 "CE Certified" 提升转化率。
+</div>
+
+<h4>🎯 买家获取</h4>
+<ol class="action-steps">
+  <li>Allegro 企业卖家注册（需 EORI 税号，可找代理）</li>
+  <li>One Fulfillment 模式 — 发到波兰仓，一键覆盖 4 国</li>
+  <li>波兰语产品页（ChatGPT 翻译质量已够用）</li>
+  <li>备选：Amazon.pl 同时上架</li>
+</ol>
+
+<div class="tip">
+  <strong>💰 定价优势</strong>：波兰市场 15.6" FHD 屏售价 PLN 199-299（约 $48-72），比美国还高。拿货 $25，扣除平台费和物流，净利 <span class="price">$18-25/片</span>。
+</div>
+</div>
+
+<!-- ==================== ROMANIA ==================== -->
+<h2>🇷🇴 罗马尼亚 — 巴尔干维修中心</h2>
+
+<div class="country-card ro">
+<div class="cc-header">
+<div><div class="cc-flag">🇷🇴</div><h3 style="margin:4px 0;">罗马尼亚 — eMAG 3C 品类霸主</h3></div>
+<div class="cc-platforms">
+  <span style="background:#eff6ff;color:var(--blue);">eMAG</span>
+</div>
+</div>
+
+<h4>市场特点</h4>
+<table>
+<tr><th>指标</th><th>数据</th></tr>
+<tr><td>eMAG 月活</td><td>900万+，月访问1.2亿</td></tr>
+<tr><td>3C品类份额</td><td>占当地市场 <strong>70%</strong></td></tr>
+<tr><td>物流</td><td>FBE（Fulfillment by eMAG），平台仓配</td></tr>
+<tr><td>覆盖范围</td><td>罗马尼亚 + 保加利亚 + 匈牙利</td></tr>
+</table>
+
+<div class="tip">
+  <strong>💡 罗马尼亚为什么值得</strong>：维修文化浓厚（人均 IT 从业者比例欧洲第一），大量笔记本维修需求。eMAG 3C 品类占 70% 份额，你只需上这一个平台就够。
+</div>
+
+<h4>🔥 主力热销</h4>
+<ul>
+  <li>15.6" 笔记本屏 — 全系列最走量</li>
+  <li>14.0" / 13.3" 商务本屏</li>
+  <li>iPad 9.7" / 10.2"</li>
+</ul>
+
+<h4>🎯 买家获取</h4>
+<ol class="action-steps">
+  <li>eMAG 跨境卖家注册 + FBE 入仓</li>
+  <li>罗马尼亚语产品页（Google Translate 即可）</li>
+  <li>CE 认证必须</li>
+</ol>
+
+<div class="note">
+  <strong>⚠️ 注意</strong>：罗马尼亚国民英语水平一般，必须用罗马尼亚语做页面。但有 ChatGPT/DeepL，翻译成本基本为零。
+</div>
+</div>
+
+<!-- ==================== SAUDI ARABIA ==================== -->
+<h2>🇸🇦 沙特 — 政策利好、利润惊人</h2>
+
+<div class="country-card sa">
+<div class="cc-header">
+<div><div class="cc-flag">🇸🇦</div><h3 style="margin:4px 0;">沙特 — Noon + Amazon.sa</h3></div>
+<div class="cc-platforms">
+  <span style="background:#ecfdf5;color:#059669;">Noon</span><span style="background:#eff6ff;color:var(--blue);">Amazon.sa</span><span class="green">Dubai 转口</span>
+</div>
+</div>
+
+<h4>市场特点</h4>
+<table>
+<tr><th>指标</th><th>数据</th></tr>
+<tr><td>人均 GDP</td><td>$30,000+（高消费力）</td></tr>
+<tr><td>物流时效</td><td>DHL 深圳→利雅得 3-5天</td></tr>
+<tr><td>平台</td><td>Noon（本土最大）+ Amazon.sa</td></tr>
+<tr><td>进口认证</td><td>需 SASO 认证（但维修配件类监管较松）</td></tr>
+</table>
+
+<h4>🔥 主力热销</h4>
+<ul>
+  <li>iPad 全系列屏 — 沙特 iPad 普及率极高</li>
+  <li>笔记本屏 15.6" FHD — 维修市场活跃</li>
+  <li>三星 Tab 平板屏 — 中东三星市占率高</li>
+</ul>
+
+<div class="tip">
+  <strong>💰 利润测算</strong>：沙特售价极贵。iPad 10.2" 屏拿货 $35，在 Noon 售价 SAR 250-350（约 $67-93）。净利 <span class="price">$25-40/片</span>，远超其他市场。<strong>问题只是怎么找到买家。</strong>
+</div>
+
+<h4>🎯 买家获取</h4>
+<ol class="action-steps">
+  <li>Noon 卖家注册（需沙特本地公司/代理，或通过noon国际卖家通道）</li>
+  <li>Amazon.sa — 相对容易入驻，FBA 仓库在利雅得</li>
+  <li>Dubai 转口模式 — 先发货到迪拜，从迪拜分销沙特（迪拜对华人友好）</li>
+  <li>Instagram 找沙特维修店 — 沙特维修技师在 Instagram 很活跃</li>
+</ol>
+
+<div class="note">
+  <strong>⚠️ 难点</strong>：沙特 Noon 入驻比 Amazon.sa 门槛高。建议先从 <strong>Amazon.sa</strong> 或 <strong>Dubai 转口</strong>切入，跑通后再上 Noon。
+</div>
+</div>
+
+<!-- ==================== SUMMARY ==================== -->
+<h2>📊 8 国市场对比总表</h2>
+
+<table style="font-size:0.85rem;">
+<tr>
+  <th>市场</th><th>入门难度</th><th>利润率</th><th>关键平台</th><th>语言</th><th>物流时效</th><th>优先度</th>
+</tr>
+<tr>
+  <td>🇺🇸 美国</td>
+  <td><span class="badge easy">低</span></td>
+  <td>⭐⭐⭐</td>
+  <td>eBay / Amazon</td>
+  <td>英语</td>
+  <td>5-8天</td>
+  <td>🥇 最先做</td>
+</tr>
+<tr>
+  <td>🇲🇽 墨西哥</td>
+  <td><span class="badge easy">低</span></td>
+  <td>⭐⭐⭐⭐</td>
+  <td>MercadoLibre</td>
+  <td>西语</td>
+  <td>5-8天</td>
+  <td>🥇 最先做</td>
+</tr>
+<tr>
+  <td>🇨🇴 哥伦比亚</td>
+  <td><span class="badge medium">中</span></td>
+  <td>⭐⭐⭐⭐</td>
+  <td>MercadoLibre</td>
+  <td>西语</td>
+  <td>7-12天</td>
+  <td>🥈 第二波</td>
+</tr>
+<tr>
+  <td>🇵🇪 秘鲁</td>
+  <td><span class="badge easy">低</span></td>
+  <td>⭐⭐⭐⭐⭐</td>
+  <td>MercadoLibre</td>
+  <td>西语</td>
+  <td>7-12天</td>
+  <td>🥈 第二波</td>
+</tr>
+<tr>
+  <td>🇵🇱 波兰</td>
+  <td><span class="badge medium">中</span></td>
+  <td>⭐⭐⭐⭐</td>
+  <td>Allegro</td>
+  <td>波兰语</td>
+  <td>12-14天</td>
+  <td>🥈 第二波</td>
+</tr>
+<tr>
+  <td>🇷🇴 罗马尼亚</td>
+  <td><span class="badge medium">中</span></td>
+  <td>⭐⭐⭐⭐</td>
+  <td>eMAG</td>
+  <td>罗马尼亚语</td>
+  <td>10-14天</td>
+  <td>🥈 第二波</td>
+</tr>
+<tr>
+  <td>🇸🇦 沙特</td>
+  <td><span class="badge hard">高</span></td>
+  <td>⭐⭐⭐⭐⭐</td>
+  <td>Amazon.sa</td>
+  <td>阿语/英语</td>
+  <td>3-5天</td>
+  <td>🥉 第三波</td>
+</tr>
+<tr>
+  <td>🇧🇷 巴西</td>
+  <td><span class="badge hard">高</span></td>
+  <td>⭐⭐⭐</td>
+  <td>MercadoLivre</td>
+  <td>葡语</td>
+  <td>10-15天</td>
+  <td>🥉 第三波</td>
+</tr>
+</table>
+
+<h2>🚀 30天行动计划（第一期）</h2>
+
+<div class="country-card us">
+<h3>Week 1 — 美国 eBay</h3>
+<ol class="action-steps">
+  <li>注册 eBay 美国站卖家账号（已有的话跳过）</li>
+  <li>选 10 款最热 15.6" 屏，准备高清图 + 标题模板</li>
+  <li>设置 SpeedPAK 物流，确认费率</li>
+  <li>上架第一批 10 个 listing，定价比竞品低 $3-5（抢首单）</li>
+</ol>
+</div>
+
+<div class="country-card mx">
+<h3>Week 2 — MercadoLibre 墨西哥</h3>
+<ol class="action-steps">
+  <li>准备营业执照，注册 MercadoLibre Global Selling</li>
+  <li>找 1-2 个西班牙语产品标题模板（ChatGPT 生成）</li>
+  <li>上架 5 款 15.6" HD 屏，Fulfillment 模式</li>
+  <li>备货 50 片到墨西哥仓库</li>
+</ol>
+</div>
+
+<div class="country-card">
+<h3>Week 3 — 秘鲁 + 哥伦比亚</h3>
+<ol class="action-steps">
+  <li>复用墨西哥的西语页面，微调后上 MercadoLibre 秘鲁站/哥伦比亚站</li>
+  <li>各上 5 款产品，直发模式（无需备货到仓库）</li>
+  <li>Facebook 加入拉美维修群组，发帖推广（ChatGPT 写西语）</li>
+</ol>
+</div>
+
+<div class="country-card">
+<h3>Week 4 — 波兰 Allegro + 数据复盘</h3>
+<ol class="action-steps">
+  <li>注册 Allegro 卖家（需 EORI，可找代理 $200搞定）</li>
+  <li>上架 5 款 15.6" FHD 屏</li>
+  <li>复盘前 3 周各平台销售数据，决定下一批补货重心</li>
+</ol>
+</div>
+
+<div class="footer">
+  LCDREPAIRS · Shenzhen Huiyi Industry · info@lcdrepairs.com · lcdrepairs.com<br>
+  本方案基于 2026年6月公开数据编制，市场变化请及时调整。
+</div>
+
+</div>
+</body>
+</html>

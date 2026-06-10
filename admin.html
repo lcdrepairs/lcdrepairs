@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="msvalidate.01" content="2C29BC2A78816B64727ECC544886D475" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Manager — LCD Repairs</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4f8; color: #1e293b; min-height: 100vh; }
+
+  .header { background: #1e3a5f; color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 16px; }
+  .header h1 { font-size: 18px; font-weight: 700; }
+  .header span { opacity: .6; font-size: 12px; }
+
+  .layout { display: flex; height: calc(100vh - 50px); }
+
+  /* Sidebar */
+  .sidebar { width: 240px; background: #fff; border-right: 1px solid #e2e8f0; overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column; }
+  .sidebar h3 { font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: #94a3b8; padding: 14px 14px 6px; }
+  .cat-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 14px; border: none; background: none; cursor: pointer; font-size: 13px; color: #475569; text-align: left; transition: all .15s; border-left: 3px solid transparent; }
+  .cat-btn:hover { background: #f1f5f9; color: #1e3a5f; }
+  .cat-btn.active { background: #eff6ff; color: #1d4ed8; border-left-color: #1d4ed8; font-weight: 600; }
+  .cat-btn .cat-count { margin-left: auto; background: #e2e8f0; color: #64748b; font-size: 10px; padding: 1px 7px; border-radius: 10px; }
+  .cat-btn.active .cat-count { background: #dbeafe; color: #1d4ed8; }
+  .sidebar-actions { padding: 10px 14px; display: flex; flex-direction: column; gap: 5px; border-top: 1px solid #e2e8f0; }
+  .sidebar-actions button { background: none; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 10px; font-size: 12px; color: #475569; cursor: pointer; text-align: left; transition: all .15s; }
+  .sidebar-actions button:hover { background: #f1f5f9; border-color: #cbd5e1; }
+
+  /* Main */
+  .main { flex: 1; overflow-y: auto; padding: 24px 28px; }
+
+  .toolbar { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+  .toolbar h2 { font-size: 17px; font-weight: 700; }
+  .toolbar .subtitle { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s; white-space: nowrap; }
+  .btn-primary { background: #1d4ed8; color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-green { background: #059669; color: #fff; }
+  .btn-green:hover { background: #047857; }
+  .btn-outline { background: #fff; color: #475569; border: 1px solid #cbd5e1; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+  .btn-danger:hover { background: #fee2e2; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 5px; }
+
+  /* Product Grid */
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .product-card { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; transition: all .2s; cursor: default; display: flex; flex-direction: column; }
+  .product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); transform: translateY(-2px); }
+  .pc-img { width: 100%; height: 150px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 12px; overflow: hidden; position: relative; cursor: pointer; }
+  .pc-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pc-img .img-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; opacity: 0; transition: .2s; }
+  .pc-img:hover .img-overlay { opacity: 1; }
+  .img-overlay .btn { font-size: 11px; padding: 5px 10px; }
+  .pc-body { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; }
+  .pc-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; color: #1e293b; line-height: 1.3; }
+  .pc-model { font-size: 11px; color: #1d4ed8; margin-bottom: 5px; }
+  .pc-price { font-size: 15px; font-weight: 700; color: #059669; margin-bottom: 5px; }
+  .pc-price span { font-size: 11px; color: #94a3b8; font-weight: 400; }
+  .pc-desc { font-size: 11px; color: #64748b; line-height: 1.5; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pc-img-name { font-size: 10px; color: #94a3b8; margin-bottom: 8px; word-break: break-all; }
+  .pc-actions { display: flex; gap: 5px; margin-top: auto; }
+
+  .empty { text-align: center; padding: 50px 20px; color: #94a3b8; }
+  .empty svg { width: 40px; height: 40px; margin-bottom: 10px; opacity: .4; }
+  .empty p { font-size: 13px; }
+
+  /* Modal */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 14px; width: 620px; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid #e2e8f0; }
+  .modal-header h3 { font-size: 15px; font-weight: 700; }
+  .modal-close { width: 30px; height: 30px; border: none; background: #f1f5f9; border-radius: 8px; cursor: pointer; font-size: 16px; color: #64748b; display: flex; align-items: center; justify-content: center; }
+  .modal-close:hover { background: #e2e8f0; }
+  .modal-body { padding: 22px; }
+  .modal-footer { padding: 14px 22px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* Form */
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 5px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; color: #1e293b; background: #fff; transition: border-color .15s; font-family: inherit; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.1); }
+  .form-group textarea { resize: vertical; min-height: 60px; }
+  .form-hint { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Image Upload */
+  .img-upload { border: 2px dashed #cbd5e1; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: all .15s; position: relative; background: #f8fafc; }
+  .img-upload:hover { border-color: #1d4ed8; background: #f0f4ff; }
+  .img-upload.has-image { padding: 6px; border-style: solid; border-color: #059669; }
+  .img-upload img { max-width: 100%; max-height: 200px; object-fit: contain; border-radius: 6px; }
+  .img-upload-text { font-size: 12px; color: #64748b; }
+  .img-upload-text strong { color: #1d4ed8; }
+  .img-actions { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+
+  .spec-row { display: flex; gap: 7px; margin-bottom: 7px; align-items: center; }
+  .spec-row input { flex: 1; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .add-spec { color: #1d4ed8; font-size: 12px; cursor: pointer; background: none; border: none; padding: 3px 0; }
+  .add-spec:hover { text-decoration: underline; }
+
+  /* Download section */
+  .dl-section { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 18px 22px; margin-top: 20px; }
+  .dl-section h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .dl-section p { font-size: 12px; color: #64748b; margin-bottom: 12px; }
+  .dl-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .dl-warning { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 12px; color: #92400e; }
+  .dl-warning strong { font-weight: 600; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #059669; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.15); z-index: 2000; display: none; }
+  .toast.show { display: block; animation: slideIn .3s ease; }
+  .toast.error { background: #dc2626; }
+  @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  /* DROPDOWN */
+  .dropdown { position: relative; }
+  .dropdown > a .arrow { font-size: 10px; margin-left: 4px; }
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: #fff; min-width: 220px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    border-radius: 12px; padding: 8px 0;
+    z-index: 1001; border: 1px solid rgba(0,0,0,0.06);
+  }
+  .dropdown-menu li { list-style: none; }
+  .dropdown-menu a {
+    display: block; padding: 10px 20px;
+    color: var(--dark); font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .dropdown-menu a:hover { background: var(--light); color: var(--primary); }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu a.active { color: var(--primary); font-weight: 700; }
+  @media (max-width: 600px) {
+    .dropdown-menu {
+      position: static; box-shadow: none; border: none;
+      padding: 0 0 0 16px; display: none;
+      border-radius: 0; background: var(--light);
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown > a { cursor: pointer; }
+  }
+
+  </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LXPQP0B52"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-2LXPQP0B52');
+  </script>
+</head>
+<body>
+
+<div class="header">
+  <h1>📦 Product Manager</h1>
+  <span>LCD Repairs — lcdrepairs.com</span>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <h3>Product Categories</h3>
+    <div id="sidebar-btns"></div>
+    <div class="sidebar-actions">
+      <button onclick="exportAll()">📥 Export Data (JSON Backup)</button>
+      <button onclick="document.getElementById('importFile').click()">📤 Import Data (JSON)</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      <button onclick="downloadAllWithImages()" style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;font-weight:600;">🌐 Download All Pages + Images</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="toolbar">
+      <div>
+        <h2 id="cat-title">Select a category</h2>
+        <div class="subtitle" id="cat-subtitle">Choose a product category from the left panel to manage products and images</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" id="btn-add" style="display:none;" onclick="openModal(-1)">＋ Add Product</button>
+      </div>
+    </div>
+
+    <div id="product-list"></div>
+
+    <div class="dl-section" id="dl-section" style="display:none;">
+      <h4>🌐 Download & Publish</h4>
+      <p>After editing products and images, download the files below. Then upload ALL files to Cloudflare Pages to publish.</p>
+      <div class="dl-btns">
+        <button class="btn btn-green" onclick="downloadAllWithImages()">📦 Download All Pages + Images</button>
+        <button class="btn btn-outline" onclick="downloadCurrentCategoryPage()">Download This Category Page Only</button>
+        <button class="btn btn-outline" onclick="downloadAllImages()">🖼 Download All Images Only</button>
+      </div>
+      <div class="dl-warning">
+        <strong>Upload to Cloudflare Pages:</strong> After downloading, extract the files and drag ALL of them (HTML + images folder) into Cloudflare Pages "Upload assets" area. Do NOT upload just one file — it will delete the others.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Add Product</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-index" value="-1">
+      <div class="form-group">
+        <label>Product Name *</label>
+        <input type="text" id="p-name" placeholder="e.g. iPhone 14 LCD Screen Assembly">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Model / SKU</label>
+          <input type="text" id="p-model" placeholder="e.g. IP14-LCD-01">
+        </div>
+        <div class="form-group">
+          <label>Price (USD)</label>
+          <input type="text" id="p-price" placeholder="e.g. 22.00">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="p-desc" placeholder="Brief product description..."></textarea>
+      </div>
+
+      <!-- Image Upload Section -->
+      <div class="form-group">
+        <label>Product Image</label>
+        <div class="img-upload" id="img-upload" onclick="document.getElementById('p-image-file').click()">
+          <div class="img-upload-text">📁 Click to choose image from your computer<br><strong>or paste an image URL below</strong></div>
+        </div>
+        <input type="file" id="p-image-file" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input type="text" id="p-image-url" placeholder="Or paste image URL here..." style="flex:1;">
+          <input type="text" id="p-image-name" placeholder="File name (e.g. iphone14-lcd.jpg)" style="flex:1;">
+        </div>
+        <div class="form-hint">
+          <strong>How images work:</strong> Upload from computer → give it a filename → when you download pages, images are saved as files in the "images/" folder. Upload them together.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Specifications</label>
+        <div id="specs-list"></div>
+        <button class="add-spec" onclick="addSpecField()">＋ Add Specification</button>
+      </div>
+      <div class="form-group">
+        <label>Compatible With</label>
+        <input type="text" id="p-compatible" placeholder="e.g. iPhone 14, iPhone 14 Pro">
+        <div class="form-hint">Comma-separated list</div>
+      </div>
+      <div class="form-group">
+        <label>Stock Status</label>
+        <select id="p-stock">
+          <option value="in_stock">✅ In Stock</option>
+          <option value="low_stock">⚠️ Low Stock</option>
+          <option value="out_stock">❌ Out of Stock</option>
+          <option value="pre_order">📦 Pre-Order</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProduct()">💾 Save Product</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== DATA ==========
+const CATEGORIES = [
+  { id: 'lcd-screens',     name: 'LCD Screens',        icon: '📱', defImg: 'prod-mobile-lcd.webp' },
+  { id: 'open-cell',       name: 'Open Cell Panels',    icon: '💻', defImg: 'prod-opencell.jpg' },
+  { id: 'polarizer',       name: 'Polarizer Films',      icon: '📄', defImg: 'prod-polarizer.png' },
+  { id: 'led-backlight',   name: 'LED Backlight',       icon: '💡', defImg: 'prod-backlight-module.jpg' },
+  { id: 'touch-screens',    name: 'Touch Screens',       icon: '🖐', defImg: 'prod-touch-screen.jpg' },
+  { id: 'oca',             name: 'OCA Adhesive',        icon: '🌀', defImg: 'prod-oca.png' },
+  { id: 'light-guide',     name: 'Light Guide Plate',    icon: '📑', defImg: 'prod-lgp.jpg' },
+  { id: 'prism-film',      name: 'Prism Film (BEF)',    icon: '📘', defImg: 'prod-prism.jpg' },
+  { id: 'diffuser-film',   name: 'Diffuser Film',       icon: '📙', defImg: 'prod-diffuser.jpg' },
+  { id: 'reflective-film', name: 'Reflective Film',     icon: '📕', defImg: 'prod-reflective.jpg' },
+  { id: 'tcon-boards',     name: 'T-Con Boards',        icon: '⚡', defImg: 'prod-tcon.jpg' },
+  { id: 'adhesive-tapes',  name: 'Adhesive Tapes',     icon: '🎀', defImg: 'prod-adhesive-tape.png' },
+  { id: 'screen-protectors', name: 'Screen Protectors',  icon: '🛡', defImg: 'prod-screen-protector.webp' },
+  { id: 'repair-tools',     name: 'Repair Tools',        icon: '🔧', defImg: 'prod-repair-tools.jpg' },
+];
+
+// DATA structure: { 'category-id': [ { name, model, price, desc, image, imageName, compatible, stock, specs, updated }, ... ] }
+let DATA = {};
+let currentCat = null;
+
+// ========== PERSISTENCE ==========
+function loadData() {
+  try {
+    const saved = localStorage.getItem('lcdrepairs_products');
+    if (saved) DATA = JSON.parse(saved);
+  } catch(e) {}
+  CATEGORIES.forEach(c => { if (!DATA[c.id]) DATA[c.id] = []; });
+}
+function saveData() {
+  localStorage.setItem('lcdrepairs_products', JSON.stringify(DATA));
+}
+
+// ========== SIDEBAR ==========
+function renderSidebar() {
+  const container = document.getElementById('sidebar-btns');
+  container.innerHTML = '';
+  CATEGORIES.forEach(c => {
+    const count = (DATA[c.id] || []).length;
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (currentCat === c.id ? ' active' : '');
+    btn.innerHTML = `${c.icon} ${c.name}<span class="cat-count">${count}</span>`;
+    btn.onclick = () => selectCategory(c.id);
+    container.appendChild(btn);
+  });
+}
+
+function selectCategory(catId) {
+  currentCat = catId;
+  renderSidebar();
+  renderProducts();
+  const cat = CATEGORIES.find(c => c.id === catId);
+  document.getElementById('cat-title').textContent = cat.icon + ' ' + cat.name;
+  document.getElementById('cat-subtitle').textContent = 'Edit products and click images to change them';
+  document.getElementById('btn-add').style.display = '';
+  document.getElementById('dl-section').style.display = '';
+}
+
+// ========== PRODUCT LIST ==========
+function renderProducts() {
+  const container = document.getElementById('product-list');
+  if (!currentCat) {
+    container.innerHTML = '<div class="empty"><svg viewBox="0 0 40 40"><rect x="2" y="5" width="36" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="15" x2="28" y2="15" stroke="currentColor" stroke-width="2"/><line x1="12" y1="21" x2="24" y2="21" stroke="currentColor" stroke-width="2"/></svg><p>Select a category to view products</p></div>';
+    return;
+  }
+  const products = DATA[currentCat] || [];
+  if (products.length === 0) {
+    container.innerHTML = '<div class="empty"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="16" r="2" fill="currentColor"/><line x1="20" y1="20" x2="20" y2="30" stroke="currentColor" stroke-width="2"/></svg><p>No products yet. Click "Add Product" to add your first product.</p></div>';
+    return;
+  }
+  container.className = 'product-grid';
+  container.innerHTML = products.map((p, i) => `
+    <div class="product-card">
+      <div class="pc-img" onclick="changeProductImage(${i})" title="Click to change image">
+        ${getImageHtml(p, 150)}
+        <div class="img-overlay"><button class="btn btn-sm btn-primary">🖼 Change Image</button></div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">${escHtml(p.name)}</div>
+        ${p.model ? `<div class="pc-model">${escHtml(p.model)}</div>` : ''}
+        ${p.price ? `<div class="pc-price">$${escHtml(p.price)}<span> / unit</span></div>` : ''}
+        ${p.desc ? `<div class="pc-desc">${escHtml(p.desc)}</div>` : ''}
+        ${p.imageName ? `<div class="pc-img-name">📁 images/${escHtml(p.imageName)}</div>` : '<div class="pc-img-name" style="color:#f59e0b;">⚠ No image set</div>'}
+        <div class="pc-actions">
+          <button class="btn btn-sm btn-outline" onclick="editProduct(${i})">Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteProduct(${i})">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getImageHtml(p, height) {
+  const src = p.image || (p.imageName ? 'images/' + p.imageName : '');
+  if (src) {
+    return `<img src="${escHtml(src)}" alt="${escHtml(p.name)}" style="width:100%;height:${height}px;object-fit:cover;" loading="lazy">`;
+  }
+  return `<div style="padding:20px;text-align:center;color:#94a3b8;font-size:12px;">🖼 No Image<br><span style="font-size:10px;">Click to add</span></div>`;
+}
+
+// ========== QUICK IMAGE CHANGE ==========
+function changeProductImage(idx) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const dataUrl = ev.target.result;
+      DATA[currentCat][idx].image = dataUrl;
+      DATA[currentCat][idx].imageName = file.name;
+      saveData();
+      renderProducts();
+      showToast(`Image updated: ${file.name}`);
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
+// ========== MODAL ==========
+function openModal(editIdx) {
+  document.getElementById('edit-index').value = editIdx >= 0 ? editIdx : -1;
+  document.getElementById('modal-title').textContent = editIdx >= 0 ? 'Edit Product' : 'Add Product';
+  if (editIdx >= 0) {
+    const p = DATA[currentCat][editIdx];
+    document.getElementById('p-name').value = p.name || '';
+    document.getElementById('p-model').value = p.model || '';
+    document.getElementById('p-price').value = p.price || '';
+    document.getElementById('p-desc').value = p.desc || '';
+    document.getElementById('p-image-url').value = p.image || '';
+    document.getElementById('p-image-name').value = p.imageName || '';
+    document.getElementById('p-compatible').value = (p.compatible || []).join(', ');
+    document.getElementById('p-stock').value = p.stock || 'in_stock';
+    renderImagePreview(p.image || '');
+    renderSpecs(p.specs || []);
+  } else {
+    document.getElementById('p-name').value = '';
+    document.getElementById('p-model').value = '';
+    document.getElementById('p-price').value = '';
+    document.getElementById('p-desc').value = '';
+    document.getElementById('p-image-url').value = '';
+    document.getElementById('p-image-name').value = '';
+    document.getElementById('p-compatible').value = '';
+    document.getElementById('p-stock').value = 'in_stock';
+    renderImagePreview('');
+    renderSpecs([]);
+  }
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function renderImagePreview(src) {
+  const el = document.getElementById('img-upload');
+  if (src) {
+    el.className = 'img-upload has-image';
+    el.innerHTML = `<img src="${escHtml(src)}" style="max-width:100%;max-height:200px;object-fit:contain;border-radius:6px;" loading="lazy"><div style="font-size:10px;color:#94a3b8;margin-top:4px;">Click to change image</div>`;
+  } else {
+    el.className = 'img-upload';
+    el.innerHTML = '<div class="img-upload-text">📁 Click to choose image from your computer<br><strong>or paste an image URL below</strong></div>';
+  }
+}
+
+function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    document.getElementById('p-image-url').value = ev.target.result;
+    document.getElementById('p-image-name').value = file.name;
+    renderImagePreview(ev.target.result);
+  };
+  reader.readAsDataURL(file);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const urlInput = document.getElementById('p-image-url');
+  if (urlInput) {
+    urlInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      if (val) renderImagePreview(val);
+    });
+  }
+});
+
+// ========== SPECS ==========
+function renderSpecs(specs) {
+  const container = document.getElementById('specs-list');
+  container.innerHTML = '';
+  if (specs.length === 0) addSpecField();
+  else specs.forEach(s => addSpecField(s.key, s.value));
+}
+
+function addSpecField(key, val) {
+  const container = document.getElementById('specs-list');
+  const row = document.createElement('div');
+  row.className = 'spec-row';
+  row.innerHTML = `
+    <input type="text" placeholder="Spec name" value="${escHtml(key||'')}" class="spec-key">
+    <input type="text" placeholder="Value" value="${escHtml(val||'')}" class="spec-val">
+    <button class="btn btn-xs btn-danger" onclick="this.parentElement.remove()">✕</button>
+  `;
+  container.appendChild(row);
+}
+
+// ========== SAVE / DELETE ==========
+function saveProduct() {
+  const name = document.getElementById('p-name').value.trim();
+  if (!name) { showToast('Please enter a product name', 'error'); return; }
+  const idx = parseInt(document.getElementById('edit-index').value);
+  const specs = [];
+  document.querySelectorAll('#specs-list .spec-row').forEach(row => {
+    const k = row.querySelector('.spec-key').value.trim();
+    const v = row.querySelector('.spec-val').value.trim();
+    if (k && v) specs.push({ key: k, value: v });
+  });
+  const product = {
+    name,
+    model: document.getElementById('p-model').value.trim(),
+    price: document.getElementById('p-price').value.trim(),
+    desc: document.getElementById('p-desc').value.trim(),
+    image: document.getElementById('p-image-url').value.trim(),
+    imageName: document.getElementById('p-image-name').value.trim(),
+    compatible: document.getElementById('p-compatible').value.split(',').map(s=>s.trim()).filter(Boolean),
+    stock: document.getElementById('p-stock').value,
+    specs,
+    updated: new Date().toISOString(),
+  };
+  if (!DATA[currentCat]) DATA[currentCat] = [];
+  if (idx >= 0) DATA[currentCat][idx] = product;
+  else DATA[currentCat].push(product);
+  saveData();
+  closeModal();
+  renderProducts();
+  renderSidebar();
+  showToast(`"${name}" saved!`);
+}
+
+function editProduct(idx) { openModal(idx); }
+
+function deleteProduct(idx) {
+  const p = DATA[currentCat][idx];
+  if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
+  DATA[currentCat].splice(idx, 1);
+  saveData();
+  renderProducts();
+  renderSidebar();
+  showToast('Product deleted');
+}
+
+// ========== EXPORT / IMPORT ==========
+function exportAll() {
+  const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+  downloadBlob(blob, 'lcdrepairs-products-backup.json');
+  showToast('Data exported as backup!');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      Object.assign(DATA, imported);
+      saveData();
+      renderSidebar();
+      if (currentCat) renderProducts();
+      showToast('Data imported successfully!');
+    } catch(err) {
+      showToast('Invalid JSON file', 'error');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+// ========== IMAGE MANAGEMENT ==========
+
+function collectAllImages() {
+  const images = []; // { name, dataUrl }
+  const seen = new Set();
+  CATEGORIES.forEach(c => {
+    (DATA[c.id] || []).forEach(p => {
+      if (p.image && p.imageName && !seen.has(p.imageName)) {
+        seen.add(p.imageName);
+        images.push({ name: p.imageName, dataUrl: p.image });
+      }
+    });
+  });
+  return images;
+}
+
+function downloadBlob(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function dataUrlToBlob(dataUrl) {
+  const parts = dataUrl.split(',');
+  const mime = parts[0].match(/:(.*?);/)[1];
+  const binary = atob(parts[1]);
+  const array = [];
+  for (let i = 0; i < binary.length; i++) array.push(binary.charCodeAt(i));
+  return new Blob([new Uint8Array(array)], { type: mime });
+}
+
+function downloadAllImages() {
+  const images = collectAllImages();
+  if (images.length === 0) {
+    showToast('No images to download. Add products with images first.', 'error');
+    return;
+  }
+  images.forEach(img => {
+    const blob = dataUrlToBlob(img.dataUrl);
+    downloadBlob(blob, img.name);
+  });
+  showToast(`Downloading ${images.length} image file(s)... Save them to your "images/" folder!`);
+}
+
+// ========== GENERATE HTML PAGES ==========
+function getImageSrc(p) {
+  if (p.imageName) return 'images/' + p.imageName;
+  if (p.image && p.image.startsWith('data:')) return '';
+  return p.image || '';
+}
+
+function getPageTemplate(catId) {
+  const cat = CATEGORIES.find(c => c.id === catId);
+  if (!cat) return '';
+  const products = DATA[catId] || [];
+
+  const productCards = products.length === 0
+    ? '<div style="text-align:center;padding:60px 20px;color:#94a3b8;font-size:14px;">No products in this category yet. Check back soon!</div>'
+    : '<div class="pc-grid">' + products.map((p, i) => {
+    const imgSrc = getImageSrc(p);
+    return `
+    <div class="pc-card">
+      <div class="pc-img">${imgSrc ? `<img src="${escHtml(imgSrc)}" alt="${escHtml(p.name)}" loading="lazy">` : '<div class="no-img">📦<br>No Image</div>'}</div>
+      <div class="pc-info">
+        <div class="pc-badge">${cat.icon} ${escHtml(cat.name)}</div>
+        <h3>${escHtml(p.name)}</h3>
+        ${p.model ? `<div class="pc-model">Model: ${escHtml(p.model)}</div>` : ''}
+        ${p.price ? `<div class="pc-price">$${escHtml(p.price)} <span>/ unit</span></div>` : ''}
+        ${p.stock ? `<div class="pc-stock pc-stock-${p.stock}">${stockText(p.stock)}</div>` : ''}
+        ${p.desc ? `<p class="pc-desc">${escHtml(p.desc)}</p>` : ''}
+        ${p.specs && p.specs.length ? `
+        <div class="pc-specs">
+          <h4>📋 Specifications</h4>
+          <table class="spec-table">
+            ${p.specs.map(s => `<tr><td>${escHtml(s.key)}</td><td>${escHtml(s.value)}</td></tr>`).join('')}
+          </table>
+        </div>` : ''}
+        ${p.compatible && p.compatible.length ? `
+        <div class="pc-compatible">
+          <h4>🔗 Compatible With</h4>
+          <div class="compat-tags">${p.compatible.map(c => `<span>${escHtml(c)}</span>`).join('')}</div>
+        </div>` : ''}
+        <a href="quote.html" class="btn btn-primary" style="display:inline-block;margin-top:14px;">Request Quote →</a>
+      </div>
+    </div>
+  `}).join('\n') + '</div>';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escHtml(cat.name)} — LCD Repairs</title>
+<meta name="description" content="Wholesale ${escHtml(cat.name)} for LCD refurbishment factories. Factory-direct pricing from Shenzhen, China.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+  a { text-decoration: none; color: inherit; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  .site-header { background: #1e3a5f; color: #fff; position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; height: 58px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-size: 19px; font-weight: 800; letter-spacing: -.5px; }
+  .logo span { color: #38bdf8; }
+  .nav { display: flex; gap: 22px; font-size: 13px; font-weight: 500; }
+  .nav a { color: rgba(255,255,255,.85); transition: color .15s; }
+  .nav a:hover, .nav a.active { color: #38bdf8; }
+
+  .cat-hero { background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%); color: #fff; padding: 44px 0; }
+  .cat-hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 7px; }
+  .cat-hero p { font-size: 13px; opacity: .82; }
+  .breadcrumb { font-size: 11px; opacity: .55; margin-bottom: 10px; }
+  .breadcrumb a { color: #fff; }
+
+  .products-section { padding: 36px 0 60px; }
+  .pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .pc-card { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; transition: box-shadow .2s; }
+  .pc-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.09); }
+  .pc-img { width: 100%; height: 200px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .pc-img img { width: 100%; height: 100%; object-fit: cover; }
+  .no-img { color: #94a3b8; font-size: 12px; text-align: center; }
+  .pc-info { padding: 18px 20px 20px; }
+  .pc-badge { font-size: 10px; color: #1d4ed8; font-weight: 600; margin-bottom: 5px; }
+  .pc-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+  .pc-model { font-size: 12px; color: #64748b; margin-bottom: 7px; }
+  .pc-price { font-size: 20px; font-weight: 800; color: #059669; margin-bottom: 8px; }
+  .pc-price span { font-size: 12px; color: #94a3b8; font-weight: 400; }
+  .pc-stock { font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+  .pc-stock-in_stock { color: #059669; }
+  .pc-stock-low_stock { color: #d97706; }
+  .pc-stock-out_stock { color: #dc2626; }
+  .pc-stock-pre_order { color: #6366f1; }
+  .pc-desc { font-size: 12px; color: #475569; line-height: 1.65; margin-bottom: 12px; }
+  .pc-specs { margin-bottom: 12px; }
+  .pc-specs h4, .pc-compatible h4 { font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #1e293b; }
+  .spec-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  .spec-table td { padding: 5px 10px; border-bottom: 1px solid #f1f5f9; }
+  .spec-table td:first-child { font-weight: 600; color: #475569; width: 130px; }
+  .pc-compatible { margin-bottom: 12px; }
+  .compat-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .compat-tags span { background: #eff6ff; color: #1d4ed8; padding: 3px 9px; border-radius: 18px; font-size: 11px; font-weight: 500; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; }
+  .btn-primary { background: #1d4ed8; color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+
+  .site-footer { background: #1e3a5f; color: rgba(255,255,255,.7); padding: 28px 0; font-size: 12px; text-align: center; margin-top: 50px; }
+
+  /* WhatsApp */
+  .whatsapp-float { position:fixed; bottom:24px; right:24px; z-index:999; }
+  .whatsapp-float a { display:flex; align-items:center; justify-content:center; width:56px; height:56px; background:#25d366; border-radius:50%; box-shadow:0 4px 16px rgba(37,211,102,.4); animation:waBounce 2s infinite; }
+  @keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+  @media (max-width: 640px) {
+    .pc-grid { grid-template-columns: 1fr; }
+    .cat-hero h1 { font-size: 22px; }
+  }
+</style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LXPQP0B52"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-2LXPQP0B52');
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">LCD<span>Repairs</span>.com</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="quote.html">Quote</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cat-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / ${escHtml(cat.name)}</div>
+    <h1>${cat.icon} ${escHtml(cat.name)}</h1>
+    <p>Wholesale pricing for refurbishment factories — direct from Shenzhen, China</p>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="container">
+    ${productCards}
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">&copy; 2015&ndash;2026 Shenzhen Huiyi Industry Limited &mdash; All rights reserved. | <a href="mailto:info@lcdrepairs.com" style="color:#38bdf8;">info@lcdrepairs.com</a></div>
+</footer>
+
+<div class="whatsapp-float">
+  <a href="https://wa.me/8618925229384" target="_blank" title="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+</body>
+</html>`;
+}
+
+function downloadFile(filename, content) {
+  const blob = new Blob([content], { type: 'text/html' });
+  downloadBlob(blob, filename);
+}
+
+function downloadCurrentCategoryPage() {
+  if (!currentCat) return;
+  const html = getPageTemplate(currentCat);
+  downloadFile(currentCat + '.html', html);
+  showToast(`Downloaded ${currentCat}.html!`);
+}
+
+function downloadAllWithImages() {
+  // 1. Download all HTML pages
+  CATEGORIES.forEach(c => {
+    const html = getPageTemplate(c.id);
+    downloadFile(c.id + '.html', html);
+  });
+
+  // 2. Also download the 4 main pages (wrapped in setTimeout to not overload browser)
+  showToast('Downloading 14 category pages... Save them all!');
+
+  // 3. Download all images
+  setTimeout(() => {
+    const images = collectAllImages();
+    images.forEach(img => {
+      try {
+        const blob = dataUrlToBlob(img.dataUrl);
+        downloadBlob(blob, img.name);
+      } catch(e) {}
+    });
+    const imgCount = images.length;
+    setTimeout(() => {
+      showToast(
+        `Downloaded 14 pages + ${imgCount} image(s)! Create "images" folder, put images inside, then upload ALL files to Cloudflare Pages.`
+      );
+    }, 500);
+  }, 500);
+}
+
+// ========== TOAST ==========
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (type === 'error' ? ' error' : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 5000);
+}
+
+// ========== HELPERS ==========
+function escHtml(s) {
+  if (!s) return '';
+  return s.toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ========== INIT ==========
+loadData();
+renderSidebar();
+renderProducts();
+</script>
+</body>
+</html>

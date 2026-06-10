@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="msvalidate.01" content="2C29BC2A78816B64727ECC544886D475" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="About LCDREPAIRS — Shenzhen-based LCD components supplier serving refurbishment factories across 28+ countries.">
+<title>About Us — LCDREPAIRS</title>
+<meta name="keywords" content="about LCDREPAIRS, Shenzhen LCD supplier, LCD parts exporter, China LCD components, refurbishment parts supplier">
+<link rel="canonical" href="https://lcdrepairs.com/about.html">
+<meta property="og:title" content="About Us — LCDREPAIRS">
+<meta property="og:description" content="About LCDREPAIRS — Shenzhen-based LCD components supplier serving refurbishment factories across 28+ countries.">
+<meta property="og:image" content="https://lcdrepairs.com/images/logo.svg">
+<meta property="og:url" content="https://lcdrepairs.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LCDREPAIRS">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Us — LCDREPAIRS">
+<meta name="twitter:description" content="About LCDREPAIRS — Shenzhen-based LCD components supplier serving refurbishment factories across 28+ countries.">
+<meta name="twitter:image" content="https://lcdrepairs.com/images/logo.svg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect rx='4' width='32' height='32' fill='%230d9488'/><text x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='Arial'>L</text></svg>">
+<style>
+  :root {
+    --primary: #2563eb; --primary-dark: #1d4ed8; --dark: #111827;
+    --dark2: #1f2937; --gray: #6b7280; --light: #f3f4f6; --white: #ffffff;
+    --gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #6366f1 100%);
+    --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dark); line-height: 1.7; background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+  }
+  .logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-links a.active { color: var(--primary); font-weight: 700; }
+  .btn-nav { background: var(--primary); color: #fff !important; padding: 10px 24px; border-radius: 8px; font-weight: 600; }
+  .btn-nav:hover { background: var(--primary-dark) !important; }
+  .mobile-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; }
+
+  /* PAGE HEADER */
+  .page-header {
+    padding: 140px 24px 60px;
+    background: var(--light); text-align: center;
+  }
+  .page-header h1 { font-size: 40px; font-weight: 800; color: var(--dark); letter-spacing: -0.5px; }
+  .page-header p { font-size: 16px; color: var(--gray); margin-top: 10px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  section { padding: 80px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-title { font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 20px; letter-spacing: -0.5px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .about-text { font-size: 15px; color: var(--gray); line-height: 1.9; }
+  .about-text strong { color: var(--dark); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-stat { background: var(--light); border-radius: 14px; padding: 28px 24px; text-align: center; }
+  .about-stat .big { font-size: 36px; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .about-stat .small { font-size: 12px; color: var(--gray); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* HOW TO ORDER */
+  #how { background: var(--gradient-dark); color: #fff; }
+  #how .section-title { color: #fff; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+  .step { text-align: center; padding: 24px 16px; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(13,148,136,0.2); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: var(--primary);
+    margin: 0 auto 16px; border: 2px solid rgba(13,148,136,0.3);
+  }
+  .step h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .step p { font-size: 12.5px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+  .service-chip { background: var(--light); padding: 16px 20px; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 600; color: var(--dark2); transition: all 0.2s; }
+  .service-chip:hover { background: var(--primary); color: #fff; }
+
+  /* CTA */
+  .cta-banner {
+    background: var(--gradient); text-align: center; padding: 80px 24px;
+  }
+  .cta-banner h2 { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+  .cta-banner p { font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 30px; }
+  .btn-white { display: inline-block; background: #fff; color: var(--primary); padding: 16px 40px; border-radius: 10px; font-size: 16px; font-weight: 700; text-decoration: none; transition: all 0.25s; }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 60px 24px 30px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-col h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+  .footer-col p, .footer-col a { font-size: 13px; line-height: 2; color: rgba(255,255,255,0.5); }
+  .footer-col a { text-decoration: none; display: block; }
+  .footer-col a:hover { color: var(--primary); }
+  .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; text-align: center; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .mobile-toggle { display: block; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: 20px; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .page-header h1 { font-size: 28px; }
+    .steps { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    section { padding: 50px 20px; }
+  }
+
+  /* DROPDOWN */
+  .dropdown { position: relative; }
+  .dropdown > a .arrow { font-size: 10px; margin-left: 4px; }
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: #fff; min-width: 220px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    border-radius: 12px; padding: 8px 0;
+    z-index: 1001; border: 1px solid rgba(0,0,0,0.06);
+  }
+  .dropdown-menu li { list-style: none; }
+  .dropdown-menu a {
+    display: block; padding: 10px 20px;
+    color: var(--dark); font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .dropdown-menu a:hover { background: var(--light); color: var(--primary); }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu a.active { color: var(--primary); font-weight: 700; }
+  @media (max-width: 600px) {
+    .dropdown-menu {
+      position: static; box-shadow: none; border: none;
+      padding: 0 0 0 16px; display: none;
+      border-radius: 0; background: var(--light);
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown > a { cursor: pointer; }
+  }
+
+  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://lcdrepairs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About Us",
+      "item": "https://lcdrepairs.com/about.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "LCDREPAIRS",
+  "url": "https://lcdrepairs.com",
+  "logo": "https://lcdrepairs.com/images/logo.svg",
+  "description": "Shenzhen-based LCD components supplier serving refurbishment factories across 28+ countries.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Shenzhen",
+    "addressCountry": "CN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "info@lcdrepairs.com",
+    "contactType": "sales"
+  }
+}
+</script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LXPQP0B52"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-2LXPQP0B52');
+  </script>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><img src="images/logo-lcdrepairs.svg" alt="LCDREPAIRS" style="height:26px; vertical-align:middle;" loading="lazy"></a>
+    <button class="mobile-toggle" id="mobileBtn" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+        <a href="products.html" class="active">Products <span class="arrow">▾</span></a>
+        <ul class="dropdown-menu">
+          <li><a href="lcd-screens.html">LCD Screens</a></li>
+          <li><a href="open-cell.html">Open Cell Panels</a></li>
+          <li><a href="polarizer.html">Polarizer Films</a></li>
+          <li><a href="led-backlight.html">LED Backlight</a></li>
+          <li><a href="touch-screens.html">Touch Screens</a></li>
+          <li><a href="oca.html">OCA Adhesive</a></li>
+          <li><a href="light-guide.html">Light Guide Plate</a></li>
+          <li><a href="prism-film.html">Prism Film (BEF)</a></li>
+          <li><a href="diffuser-film.html">Diffuser Film</a></li>
+          <li><a href="reflective-film.html">Reflective Film</a></li>
+          <li><a href="tcon-boards.html">T-Con Boards</a></li>
+          <li><a href="adhesive-tapes.html">Adhesive Tapes</a></li>
+          <li><a href="screen-protectors.html">Screen Protectors</a></li>
+          <li><a href="repair-tools.html">Repair Tools</a></li>
+        </ul>
+      </li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="quote.html" class="btn-nav">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ====== PAGE HEADER ====== -->
+<div class="page-header">
+  <div class="breadcrumb" style="font-size:13px; color:var(--gray); margin-bottom:12px;"><a href="index.html" style="color:var(--gray); text-decoration:none;">Home</a> &rsaquo; About Us</div>
+  <h1>About Us</h1>
+  <p>Your trusted LCD parts partner based in Shenzhen, China — the world's electronics hub.</p>
+</div>
+
+<!-- ====== ABOUT ====== -->
+<section>
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title">Shenzhen Huiyi Industry Limited</h2>
+        <div class="about-text">
+          <p>We are a <strong>specialized LCD components supplier</strong> based in Shenzhen, China — the world's electronics manufacturing hub. Since 2015, we've been serving refurbishment factories, repair centers, and aftermarket distributors worldwide.</p>
+          <p style="margin-top:16px;">Our team has deep expertise in the LCD supply chain. From polarizer films to complete screen assemblies, we source, test, and deliver every part with the quality standards that refurbishment businesses demand.</p>
+          <p style="margin-top:16px;">Whether you're placing a trial order or shipping full containers, we adapt to your scale. Our goal: be the most reliable partner in your supply chain.</p>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="big">28+</div><div class="small">Countries Served</div></div>
+        <div class="about-stat"><div class="big">14</div><div class="small">Product Lines</div></div>
+        <div class="about-stat"><div class="big">8+</div><div class="small">Panel Brands</div></div>
+        <div class="about-stat"><div class="big">24h</div><div class="small">Response Time</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHO WE SERVE ====== -->
+<section style="background:var(--light);">
+  <div class="section-inner">
+    <h2 class="section-title" style="text-align:center;">Who We Serve</h2>
+    <div class="services-grid">
+      <div class="service-chip">&#128241; Phone Refurbishment</div>
+      <div class="service-chip">&#128187; Monitor &amp; TV Repair</div>
+      <div class="service-chip">&#128218; Laptop Refurbishment</div>
+      <div class="service-chip">&#127981; Aftermarket Distribution</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW TO ORDER ====== -->
+<section id="how">
+  <div class="section-inner">
+    <h2 class="section-title" style="text-align:center;">How to Order</h2>
+    <p style="text-align:center;color:rgba(255,255,255,0.6);margin-bottom:20px;">From inquiry to delivery — a transparent process designed for busy buyers.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Send Inquiry</h4>
+        <p>Email your part numbers and quantities. Or use our online quote form.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Get Quotation</h4>
+        <p>We reply within 24-48 hours with pricing, MOQ, shipping estimates.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Confirm &amp; Pay</h4>
+        <p>T/T bank transfer, PayPal, Wise, Western Union, or LC. Proforma invoice provided.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>We Ship</h4>
+        <p>QC inspection &rarr; packing &rarr; tracking number. 5-10 days to your door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<div class="cta-banner">
+  <h2>Let's Work Together</h2>
+  <p>Send us your requirements — we'll get back within 24 hours.</p>
+  <a href="quote.html" class="btn-white">Get a Quote Now &#8594;</a>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4><img src="images/logo-lcdrepairs.svg" alt="LCDREPAIRS" style="height:22px; opacity:0.9;" loading="lazy"></h4>
+      <p>Premium LCD components &amp; repair parts for refurbishment factories worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="quote.html">Get a Quote</a>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="products.html">LCD Screens</a>
+      <a href="products.html">Polarizer Films</a>
+      <a href="products.html">LED Backlight</a>
+      <a href="products.html">Touch Screens</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@lcdrepairs.com">info@lcdrepairs.com</a>
+      <a href="tel:+8675522213836">+86-755-2221 3836</a>
+      <a href="#">Shenzhen, China</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Shenzhen Huiyi Industry Limited. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('mobileBtn').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/8618925229384?text=Hello%2C%20I%27m%20interested%20in%20your%20LCD%20parts.%20Please%20send%20me%20a%20quote."
+   class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L0 24l6.335-1.507A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.502-5.19-1.381l-.372-.22-3.763.895.952-3.667-.242-.386A9.937 9.937 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+  <span class="wa-label">WhatsApp</span>
+</a>
+<style>
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  display: flex; align-items: center; gap: 10px;
+  background: #25D366; color: #fff;
+  padding: 14px 20px 14px 16px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  transition: all 0.3s ease;
+  animation: wa-bounce 2.5s ease-in-out infinite;
+}
+.wa-float:hover {
+  background: #128C7E; box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+  transform: scale(1.05); animation: none;
+}
+.wa-float svg { width: 24px; height: 24px; flex-shrink: 0; }
+.wa-label { white-space: nowrap; }
+@keyframes wa-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (max-width: 600px) {
+  .wa-float { padding: 14px; border-radius: 50%; }
+  .wa-label { display: none; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('mobileBtn');
+  var nav = document.getElementById('navLinks');
+  if(btn && nav) {
+    btn.addEventListener('click', function() {
+      nav.classList.toggle('open');
+      // 处理 dropdown 在手机端的点击
+      var dds = nav.querySelectorAll('.dropdown > a');
+      dds.forEach(function(a) {
+        a.addEventListener('click', function(e) {
+          if(window.innerWidth <= 600) {
+            e.preventDefault();
+            a.parentElement.classList.toggle('open');
+          }
+        });
+      });
+    });
+  }
+});
+</script>
+</body>
+</html>

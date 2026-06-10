@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="msvalidate.01" content="2C29BC2A78816B64727ECC544886D475" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品管理方案对比演示</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f7fa; color: #1a1a2e; }
+  
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 40px 20px; text-align: center; }
+  .header h1 { font-size: 28px; margin-bottom: 10px; }
+  .header p { opacity: 0.7; font-size: 15px; }
+  
+  .tabs { display: flex; justify-content: center; gap: 12px; padding: 30px 20px 0; flex-wrap: wrap; }
+  .tab { padding: 12px 28px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; color: #64748b; }
+  .tab:hover { border-color: #3b82f6; color: #3b82f6; }
+  .tab.active { background: #3b82f6; border-color: #3b82f6; color: white; box-shadow: 0 4px 14px rgba(59,130,246,0.4); }
+  .tab span { margin-right: 6px; }
+  
+  .content { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  
+  /* ---- PLAN CARD ---- */
+  .plan-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin-bottom: 24px; }
+  .plan-header { padding: 28px 32px; display: flex; align-items: center; gap: 16px; }
+  .plan-badge { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .plan-title { flex: 1; }
+  .plan-title h2 { font-size: 20px; margin-bottom: 4px; }
+  .plan-title p { font-size: 13px; color: #64748b; }
+  .recommend-badge { background: #10b981; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+  
+  .plan-body { padding: 0 32px 32px; }
+  
+  /* ---- FLOW STEPS ---- */
+  .flow { display: flex; align-items: flex-start; gap: 0; margin-bottom: 28px; flex-wrap: wrap; }
+  .flow-step { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 100px; }
+  .flow-dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 8px; flex-shrink: 0; }
+  .flow-label { font-size: 12px; text-align: center; font-weight: 600; color: #374151; }
+  .flow-arrow { font-size: 20px; color: #cbd5e1; padding-top: 10px; flex: 0; }
+  
+  /* ---- PROS CONS ---- */
+  .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .pc-box { padding: 16px 18px; border-radius: 12px; }
+  .pc-box.pros { background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .pc-box.cons { background: #fff7ed; border: 1px solid #fed7aa; }
+  .pc-box h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .pc-box.pros h4 { color: #166534; }
+  .pc-box.cons h4 { color: #9a3412; }
+  .pc-box ul { list-style: none; }
+  .pc-box ul li { font-size: 13px; padding: 3px 0; color: #374151; }
+  .pc-box.pros ul li::before { content: "✓ "; color: #16a34a; font-weight: 700; }
+  .pc-box.cons ul li::before { content: "△ "; color: #ea580c; font-weight: 700; }
+  
+  /* ---- DEMO PREVIEW ---- */
+  .demo-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; margin-bottom: 12px; }
+  .demo-frame { border-radius: 14px; overflow: hidden; border: 2px solid #e2e8f0; }
+  .demo-bar { background: #f1f5f9; padding: 10px 16px; display: flex; gap: 6px; align-items: center; }
+  .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .demo-url { flex: 1; background: white; border-radius: 6px; padding: 4px 10px; font-size: 12px; color: #64748b; margin-left: 8px; }
+  .demo-content { background: white; }
+  
+  /* ---- SPREADSHEET DEMO ---- */
+  .spreadsheet { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spreadsheet th { background: #f1f5f9; padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; border-bottom: 2px solid #e2e8f0; }
+  .spreadsheet td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; }
+  .spreadsheet tr:hover td { background: #f8fafc; }
+  .spreadsheet td:first-child { font-weight: 600; color: #1e40af; }
+  .status-ok { display: inline-block; background: #dcfce7; color: #16a34a; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .status-new { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .spreadsheet td input { border: 1px solid #e2e8f0; border-radius: 4px; padding: 3px 6px; font-size: 12px; width: 90%; }
+  .sheet-toolbar { background: #f8fafc; padding: 8px 12px; display: flex; gap: 8px; border-bottom: 1px solid #e2e8f0; }
+  .sheet-btn { padding: 5px 12px; border-radius: 6px; border: 1px solid #e2e8f0; background: white; font-size: 12px; cursor: pointer; font-weight: 500; }
+  .sheet-btn.primary { background: #3b82f6; color: white; border-color: #3b82f6; }
+  
+  /* ---- ADMIN DEMO ---- */
+  .admin-layout { display: grid; grid-template-columns: 200px 1fr; min-height: 320px; }
+  .admin-sidebar { background: #1e293b; padding: 16px 0; }
+  .admin-logo { color: white; font-weight: 700; font-size: 14px; padding: 0 16px 16px; border-bottom: 1px solid #334155; margin-bottom: 8px; }
+  .admin-menu-item { padding: 10px 16px; font-size: 13px; color: #94a3b8; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .admin-menu-item.active { background: #3b82f6; color: white; }
+  .admin-menu-item span { font-size: 16px; }
+  .admin-main { padding: 20px; background: #f8fafc; }
+  .admin-form-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1e293b; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .form-group input, .form-group select, .form-group textarea { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 13px; color: #374151; background: white; }
+  .form-group textarea { height: 60px; resize: none; }
+  .save-btn { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
+  .save-btn:hover { opacity: 0.9; }
+  
+  /* ---- HTML FILE DEMO ---- */
+  .file-list { padding: 16px; background: #1e1e2e; border-radius: 0; }
+  .file-item { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; transition: background 0.15s; }
+  .file-item:hover { background: rgba(255,255,255,0.05); }
+  .file-icon { font-size: 16px; }
+  .file-name { font-size: 13px; color: #e2e8f0; font-family: monospace; }
+  .file-name.active { color: #60a5fa; }
+  .file-size { font-size: 11px; color: #475569; margin-left: auto; }
+  .code-editor { background: #1e1e2e; padding: 16px; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.6; color: #e2e8f0; overflow-x: auto; }
+  .code-line { display: flex; }
+  .code-num { color: #475569; min-width: 28px; user-select: none; }
+  .code-text { flex: 1; }
+  .c-tag { color: #60a5fa; }
+  .c-attr { color: #f59e0b; }
+  .c-val { color: #34d399; }
+  .c-comment { color: #475569; font-style: italic; }
+  .c-text { color: #e2e8f0; }
+  .highlight-line .code-text { background: rgba(251,191,36,0.15); border-left: 2px solid #fbbf24; padding-left: 4px; }
+  
+  /* ---- SUMMARY TABLE ---- */
+  .summary-section { margin-top: 30px; }
+  .summary-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; text-align: center; }
+  .summary-table { width: 100%; border-collapse: collapse; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .summary-table th { background: #1e293b; color: white; padding: 14px 20px; text-align: left; font-size: 13px; }
+  .summary-table td { padding: 13px 20px; font-size: 13px; border-bottom: 1px solid #f1f5f9; }
+  .summary-table tr:last-child td { border-bottom: none; }
+  .summary-table tr:nth-child(even) td { background: #f8fafc; }
+  .summary-table td:first-child { font-weight: 600; color: #1e293b; }
+  .star { color: #f59e0b; }
+  .recommend-row td { background: #eff6ff !important; }
+  .recommend-row td:first-child { color: #1d4ed8; }
+
+  /* DROPDOWN */
+  .dropdown { position: relative; }
+  .dropdown > a .arrow { font-size: 10px; margin-left: 4px; }
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; left: 0;
+    background: #fff; min-width: 220px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    border-radius: 12px; padding: 8px 0;
+    z-index: 1001; border: 1px solid rgba(0,0,0,0.06);
+  }
+  .dropdown-menu li { list-style: none; }
+  .dropdown-menu a {
+    display: block; padding: 10px 20px;
+    color: var(--dark); font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .dropdown-menu a:hover { background: var(--light); color: var(--primary); }
+  .dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu a.active { color: var(--primary); font-weight: 700; }
+  @media (max-width: 600px) {
+    .dropdown-menu {
+      position: static; box-shadow: none; border: none;
+      padding: 0 0 0 16px; display: none;
+      border-radius: 0; background: var(--light);
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown > a { cursor: pointer; }
+  }
+
+  </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LXPQP0B52"></script>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js',new Date());
+    gtag('config','G-2LXPQP0B52');
+  </script>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔧 产品管理方案对比演示</h1>
+  <p>三种方案各有优劣，点击查看实际效果</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('a')"><span>📊</span> 方案A · 表格管理</button>
+  <button class="tab" onclick="showTab('b')"><span>🖥</span> 方案B · 管理后台 <span style="background:#10b981;color:white;font-size:10px;padding:2px 6px;border-radius:10px;margin-left:4px;">推荐</span></button>
+  <button class="tab" onclick="showTab('c')"><span>📝</span> 方案C · 直接改文件</button>
+  <button class="tab" onclick="showTab('compare')"><span>⚖️</span> 三方对比</button>
+</div>
+
+<div class="content">
+
+  <!-- ===== PLAN A ===== -->
+  <div id="panel-a" class="panel active">
+    <div class="plan-card">
+      <div class="plan-header">
+        <div class="plan-badge" style="background:#dbeafe;">📊</div>
+        <div class="plan-title">
+          <h2>方案A：Excel/Google Sheets 管理</h2>
+          <p>填表格 → 点按钮 → 自动生成网页</p>
+        </div>
+      </div>
+      <div class="plan-body">
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#dbeafe;">📊</div>
+            <div class="flow-label">打开Excel<br>填产品信息</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#f0fdf4;">🖱️</div>
+            <div class="flow-label">点"生成网页"<br>按钮</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#fef3c7;">📁</div>
+            <div class="flow-label">下载HTML<br>文件</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#f3e8ff;">☁️</div>
+            <div class="flow-label">上传Cloudflare<br>Pages</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#fce7f3;">🌐</div>
+            <div class="flow-label">网站更新<br>完成</div>
+          </div>
+        </div>
+        <div class="demo-label">实际操作界面：</div>
+        <div class="demo-frame">
+          <div class="demo-bar">
+            <div class="demo-dot" style="background:#ef4444;"></div>
+            <div class="demo-dot" style="background:#f59e0b;"></div>
+            <div class="demo-dot" style="background:#10b981;"></div>
+            <div class="demo-url">📊 LCD产品管理.xlsx — Microsoft Excel</div>
+          </div>
+          <div class="sheet-toolbar">
+            <button class="sheet-btn">文件</button>
+            <button class="sheet-btn">编辑</button>
+            <button class="sheet-btn">插入</button>
+            <button class="sheet-btn primary">▶ 生成产品网页</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="spreadsheet">
+              <thead>
+                <tr>
+                  <th>产品名称</th>
+                  <th>型号</th>
+                  <th>适用机型</th>
+                  <th>尺寸</th>
+                  <th>MOQ</th>
+                  <th>价格(USD)</th>
+                  <th>库存状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>iPhone 14 LCD Screen</td>
+                  <td>HY-IP14-OLED</td>
+                  <td>iPhone 14</td>
+                  <td>6.1"</td>
+                  <td>50 pcs</td>
+                  <td>$18.50</td>
+                  <td><span class="status-ok">In Stock</span></td>
+                </tr>
+                <tr>
+                  <td>Samsung A52 LCD</td>
+                  <td>HY-SA52-LCD</td>
+                  <td>Galaxy A52</td>
+                  <td>6.5"</td>
+                  <td>100 pcs</td>
+                  <td>$12.80</td>
+                  <td><span class="status-ok">In Stock</span></td>
+                </tr>
+                <tr>
+                  <td>iPad Pro 11" Touch</td>
+                  <td>HY-IP11-TP</td>
+                  <td>iPad Pro 11"</td>
+                  <td>11"</td>
+                  <td>20 pcs</td>
+                  <td>$35.00</td>
+                  <td><span class="status-ok">In Stock</span></td>
+                </tr>
+                <tr style="background:#f0fdf4;">
+                  <td><input type="text" placeholder="输入产品名称..."></td>
+                  <td><input type="text" placeholder="型号..."></td>
+                  <td><input type="text" placeholder="适用机型..."></td>
+                  <td><input type="text" placeholder="尺寸..."></td>
+                  <td><input type="text" placeholder="MOQ..."></td>
+                  <td><input type="text" placeholder="价格..."></td>
+                  <td><span class="status-new">新增行</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pc-grid" style="margin-top:20px;">
+          <div class="pc-box pros"><h4>✅ 优点</h4><ul><li>熟悉Excel操作，上手快</li><li>可以批量导入大量产品</li><li>数据有备份</li><li>适合有很多SKU的情况</li></ul></div>
+          <div class="pc-box cons"><h4>△ 注意</h4><ul><li>需要安装Python或运行工具</li><li>每次改完要生成+上传</li><li>需要一点点学习</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PLAN B ===== -->
+  <div id="panel-b" class="panel">
+    <div class="plan-card">
+      <div class="plan-header">
+        <div class="plan-badge" style="background:#dcfce7;">🖥️</div>
+        <div class="plan-title">
+          <h2>方案B：浏览器管理后台</h2>
+          <p>打开admin.html → 填表单 → 保存下载 → 上传</p>
+        </div>
+        <span class="recommend-badge">推荐</span>
+      </div>
+      <div class="plan-body">
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#dcfce7;">🌐</div>
+            <div class="flow-label">打开<br>admin.html</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#dbeafe;">📝</div>
+            <div class="flow-label">填写产品<br>信息表单</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#fef3c7;">💾</div>
+            <div class="flow-label">点保存<br>自动下载</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#f3e8ff;">☁️</div>
+            <div class="flow-label">上传到<br>Cloudflare</div>
+          </div>
+        </div>
+        <div class="demo-label">实际操作界面（管理后台效果）：</div>
+        <div class="demo-frame">
+          <div class="demo-bar">
+            <div class="demo-dot" style="background:#ef4444;"></div>
+            <div class="demo-dot" style="background:#f59e0b;"></div>
+            <div class="demo-dot" style="background:#10b981;"></div>
+            <div class="demo-url">admin.html — 产品管理后台</div>
+          </div>
+          <div class="admin-layout">
+            <div class="admin-sidebar">
+              <div class="admin-logo">⚙️ LCD管理后台</div>
+              <div class="admin-menu-item active"><span>📱</span> LCD Screens</div>
+              <div class="admin-menu-item"><span>🖥</span> Open Cell</div>
+              <div class="admin-menu-item"><span>🔆</span> Backlight</div>
+              <div class="admin-menu-item"><span>🔬</span> Polarizer</div>
+              <div class="admin-menu-item"><span>👆</span> Touch Screen</div>
+              <div class="admin-menu-item"><span>⚙️</span> T-Con Board</div>
+            </div>
+            <div class="admin-main">
+              <div class="admin-form-title">➕ 添加新产品 · LCD Screens</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>产品名称</label>
+                  <input type="text" value="iPhone 15 Pro LCD Screen">
+                </div>
+                <div class="form-group">
+                  <label>型号 / Model</label>
+                  <input type="text" value="HY-IP15P-OLED">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>适用机型</label>
+                  <input type="text" value="iPhone 15 Pro">
+                </div>
+                <div class="form-group">
+                  <label>起订量 MOQ</label>
+                  <input type="text" value="50 pcs">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>尺寸</label>
+                  <input type="text" value="6.1 inch OLED">
+                </div>
+                <div class="form-group">
+                  <label>库存状态</label>
+                  <select><option>In Stock</option><option>Pre-Order</option><option>Out of Stock</option></select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:10px;">
+                <label>产品描述</label>
+                <textarea>Original quality OLED display with digitizer assembly, tested 100% before shipping.</textarea>
+              </div>
+              <button class="save-btn">💾 保存并生成网页文件</button>
+            </div>
+          </div>
+        </div>
+        <div class="pc-grid" style="margin-top:20px;">
+          <div class="pc-box pros"><h4>✅ 优点</h4><ul><li>不需要写任何代码</li><li>像填表一样简单</li><li>随时加产品、改价格</li><li>在浏览器就能操作</li><li>不需要安装任何软件</li></ul></div>
+          <div class="pc-box cons"><h4>△ 注意</h4><ul><li>每次改完需要上传文件</li><li>图片需要单独准备</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PLAN C ===== -->
+  <div id="panel-c" class="panel">
+    <div class="plan-card">
+      <div class="plan-header">
+        <div class="plan-badge" style="background:#f3e8ff;">📝</div>
+        <div class="plan-title">
+          <h2>方案C：直接编辑 HTML 文件</h2>
+          <p>用记事本/VSCode 打开对应文件，改文字保存</p>
+        </div>
+      </div>
+      <div class="plan-body">
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#f3e8ff;">📁</div>
+            <div class="flow-label">打开对应的<br>HTML文件</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#fef3c7;">✏️</div>
+            <div class="flow-label">找到产品<br>直接改文字</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#dcfce7;">💾</div>
+            <div class="flow-label">Ctrl+S<br>保存</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-dot" style="background:#dbeafe;">☁️</div>
+            <div class="flow-label">上传到<br>Cloudflare</div>
+          </div>
+        </div>
+        <div class="demo-label">实际操作界面（每个品类独立文件）：</div>
+        <div class="demo-frame">
+          <div class="demo-bar">
+            <div class="demo-dot" style="background:#ef4444;"></div>
+            <div class="demo-dot" style="background:#f59e0b;"></div>
+            <div class="demo-dot" style="background:#10b981;"></div>
+            <div class="demo-url" style="font-family:monospace; font-size:11px;">📁 website/  — lcd-screens.html</div>
+          </div>
+          <div style="display:grid; grid-template-columns:180px 1fr;">
+            <div class="file-list">
+              <div class="file-item"><span class="file-icon">📁</span><span class="file-name">website/</span></div>
+              <div class="file-item" style="padding-left:20px;"><span class="file-icon">🏠</span><span class="file-name">index.html</span><span class="file-size">18kb</span></div>
+              <div class="file-item" style="padding-left:20px; background:rgba(96,165,250,0.1);"><span class="file-icon">📱</span><span class="file-name active">lcd-screens.html</span><span class="file-size">12kb</span></div>
+              <div class="file-item" style="padding-left:20px;"><span class="file-icon">🖥</span><span class="file-name">open-cell.html</span><span class="file-size">9kb</span></div>
+              <div class="file-item" style="padding-left:20px;"><span class="file-icon">🔆</span><span class="file-name">backlight.html</span><span class="file-size">8kb</span></div>
+              <div class="file-item" style="padding-left:20px;"><span class="file-icon">🔬</span><span class="file-name">polarizer.html</span><span class="file-size">7kb</span></div>
+              <div class="file-item" style="padding-left:20px;"><span class="file-icon">👆</span><span class="file-name">touch.html</span><span class="file-size">8kb</span></div>
+              <div class="file-item" style="padding-left:20px;"><span class="file-icon">⚙️</span><span class="file-name">tcon.html</span><span class="file-size">6kb</span></div>
+            </div>
+            <div class="code-editor">
+              <div class="code-line"><span class="code-num">1</span><span class="code-text c-comment">&lt;!-- iPhone 14 LCD --&gt;</span></div>
+              <div class="code-line"><span class="code-num">2</span><span class="code-text"><span class="c-tag">&lt;div</span> <span class="c-attr">class=</span><span class="c-val">"product-card"</span><span class="c-tag">&gt;</span></span></div>
+              <div class="code-line highlight-line"><span class="code-num">3</span><span class="code-text">  <span class="c-tag">&lt;h3&gt;</span><span class="c-text">iPhone 14 LCD Screen</span><span class="c-tag">&lt;/h3&gt;</span> <span class="c-comment">&lt;!-- 改这里 --&gt;</span></span></div>
+              <div class="code-line"><span class="code-num">4</span><span class="code-text">  <span class="c-tag">&lt;p</span> <span class="c-attr">class=</span><span class="c-val">"model"</span><span class="c-tag">&gt;</span>Model: HY-IP14-OLED<span class="c-tag">&lt;/p&gt;</span></span></div>
+              <div class="code-line"><span class="code-num">5</span><span class="code-text">  <span class="c-tag">&lt;p</span> <span class="c-attr">class=</span><span class="c-val">"moq"</span><span class="c-tag">&gt;</span>MOQ: 50 pcs<span class="c-tag">&lt;/p&gt;</span></span></div>
+              <div class="code-line highlight-line"><span class="code-num">6</span><span class="code-text">  <span class="c-tag">&lt;img</span> <span class="c-attr">src=</span><span class="c-val">"images/iphone14.jpg"</span><span class="c-tag">&gt;</span> <span class="c-comment">&lt;!-- 换图片 --&gt;</span></span></div>
+              <div class="code-line"><span class="code-num">7</span><span class="code-text"><span class="c-tag">&lt;/div&gt;</span></span></div>
+              <div class="code-line"><span class="code-num">8</span><span class="code-text"><span class="c-comment">&lt;!-- Samsung A52 LCD --&gt;</span></span></div>
+              <div class="code-line"><span class="code-num">9</span><span class="code-text"><span class="c-tag">&lt;div</span> <span class="c-attr">class=</span><span class="c-val">"product-card"</span><span class="c-tag">&gt;</span></span></div>
+              <div class="code-line highlight-line"><span class="code-num">10</span><span class="code-text">  <span class="c-tag">&lt;h3&gt;</span><span class="c-text">Samsung A52 LCD</span><span class="c-tag">&lt;/h3&gt;</span> <span class="c-comment">&lt;!-- 改这里 --&gt;</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc-grid" style="margin-top:20px;">
+          <div class="pc-box pros"><h4>✅ 优点</h4><ul><li>完全掌控，灵活修改</li><li>每个品类独立文件</li><li>简单明了，一目了然</li><li>不需要额外工具</li></ul></div>
+          <div class="pc-box cons"><h4>△ 注意</h4><ul><li>需要认识基本HTML标签</li><li>改错了格式可能乱掉</li><li>产品多了比较繁琐</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== COMPARE ===== -->
+  <div id="panel-compare" class="panel">
+    <div class="summary-section">
+      <div class="summary-title">⚖️ 三方案对比一览</div>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>对比项目</th>
+            <th>📊 方案A · Excel管理</th>
+            <th>🖥 方案B · 管理后台</th>
+            <th>📝 方案C · 直接改HTML</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>上手难度</td>
+            <td>中等（要运行工具）</td>
+            <td><span style="color:#16a34a;font-weight:700;">⭐ 最简单</span></td>
+            <td>需要认识HTML</td>
+          </tr>
+          <tr class="recommend-row">
+            <td>是否需要写代码</td>
+            <td>❌ 不用</td>
+            <td><span style="color:#16a34a;font-weight:700;">❌ 完全不用</span></td>
+            <td>需要看懂HTML</td>
+          </tr>
+          <tr>
+            <td>添加新产品</td>
+            <td>在Excel加一行</td>
+            <td><span style="color:#16a34a;font-weight:700;">在表单填写保存</span></td>
+            <td>复制代码块修改</td>
+          </tr>
+          <tr class="recommend-row">
+            <td>更改产品信息</td>
+            <td>改Excel单元格</td>
+            <td><span style="color:#16a34a;font-weight:700;">在表单直接修改</span></td>
+            <td>找到代码行修改</td>
+          </tr>
+          <tr>
+            <td>适合产品数量</td>
+            <td><span style="color:#16a34a;font-weight:700;">大量（100+）</span></td>
+            <td>中等（10-100）</td>
+            <td>少量（&lt;30）</td>
+          </tr>
+          <tr class="recommend-row">
+            <td>上传流程</td>
+            <td>生成→下载→上传</td>
+            <td>保存→下载→上传</td>
+            <td>保存→上传</td>
+          </tr>
+          <tr>
+            <td>需要安装软件</td>
+            <td>需要Python</td>
+            <td><span style="color:#16a34a;font-weight:700;">不需要</span></td>
+            <td>用记事本即可</td>
+          </tr>
+          <tr class="recommend-row">
+            <td>综合推荐度</td>
+            <td><span class="star">★★★</span>☆☆</td>
+            <td><span class="star">★★★★★</span> <span style="color:#16a34a;font-weight:700;">最推荐</span></td>
+            <td><span class="star">★★★</span>☆☆</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div style="background:linear-gradient(135deg,#eff6ff,#e0f2fe);border-radius:16px;padding:24px;margin-top:24px;border:1px solid #bfdbfe;">
+        <h3 style="color:#1e40af;margin-bottom:12px;">🎯 我的建议：选方案B</h3>
+        <p style="color:#374151;line-height:1.7;font-size:14px;">
+          对你来说，<strong>方案B（浏览器管理后台）最合适</strong>。你已经熟悉了上传 Cloudflare Pages 的流程，
+          只需要在 admin.html 里填好产品信息，点"保存"，下载文件，再上传就好了。
+          完全不需要懂代码，操作就像填一个表格一样简单。
+          <br><br>
+          我可以马上帮你做好这个完整的管理系统，包括14个品类的独立页面和admin管理后台。<strong>你想开始做吗？</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(plan) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  
+  const idx = ['a','b','c','compare'].indexOf(plan);
+  document.querySelectorAll('.tab')[idx].classList.add('active');
+  document.getElementById('panel-' + plan).classList.add('active');
+}
+</script>
+</body>
+</html>
